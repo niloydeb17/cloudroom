@@ -118,7 +118,7 @@ function PromptBoxWithScrollAnchor({
 }
 
 // Constant so cards above the composer never resize the text area.
-const FOLLOW_UP_PROMPT_BOX_MIN_HEIGHT = 52;
+const FOLLOW_UP_PROMPT_BOX_MIN_HEIGHT = 80;
 const COMPOSER_CONTROL_SELECTOR = "button, [role='button'], [aria-haspopup]";
 const COMPOSER_OVERLAY_TRIGGER_SELECTOR = "[aria-haspopup]";
 const OPEN_COMPOSER_OVERLAY_TRIGGER_SELECTOR = `${COMPOSER_OVERLAY_TRIGGER_SELECTOR}[aria-expanded="true"]`;

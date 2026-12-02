@@ -58,7 +58,6 @@ import {
   OpenAICompareIcon,
   OpenAICreditCardIcon,
   OpenAICursorIcon,
-  OpenAIDesktopIcon,
   OpenAIDownloadSimpleIcon,
   OpenAIEmailIcon,
   OpenAIExpandIcon,
@@ -116,6 +115,31 @@ import {
   OpenAIUnpinIcon,
   OpenAIUserIcon,
 } from "./icon-openai-extended";
+
+const LaptopIcon: IconSvgElement = [
+  [
+    "path",
+    {
+      d: "M4 15.5V7.5A3.5 3.5 0 0 1 7.5 4h9A3.5 3.5 0 0 1 20 7.5v8",
+      stroke: "currentColor",
+      strokeWidth: "1.5",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      key: "0",
+    },
+  ],
+  [
+    "path",
+    {
+      d: "M4 15.5h16l1.55 2.6a1.25 1.25 0 0 1-1.07 1.9H3.52a1.25 1.25 0 0 1-1.07-1.9z",
+      stroke: "currentColor",
+      strokeWidth: "1.5",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      key: "1",
+    },
+  ],
+];
 
 const PluginsIcon: IconSvgElement = [
   [
@@ -231,7 +255,7 @@ export const EXTENDED_ICON_MAP: ExtendedIconMap = {
   HardDrive: OpenAICabinetIcon,
   GridView: OpenAIGridIcon,
   Image: OpenAIImageSquareIcon,
-  Laptop: OpenAIDesktopIcon,
+  Laptop: LaptopIcon,
   Server: OpenAIStorageIcon,
   Layers: OpenAIStackIcon,
   Limitation: OpenAISpeedometerLatencySpeedIcon,

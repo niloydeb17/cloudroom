@@ -329,7 +329,7 @@ describe("FollowUpPromptBox", () => {
   it("keeps a constant editor min height whether or not cards sit above it", () => {
     const props = createFollowUpPromptBoxProps({ kind: "ready" });
     const { rerender } = render(<FollowUpPromptBox {...props} stack={<></>} />);
-    expect(screen.getByTestId("prompt-box").dataset.minHeight).toBe("52");
+    expect(screen.getByTestId("prompt-box").dataset.minHeight).toBe("80");
 
     rerender(
       <FollowUpPromptBox
@@ -342,7 +342,7 @@ describe("FollowUpPromptBox", () => {
         }
       />,
     );
-    expect(screen.getByTestId("prompt-box").dataset.minHeight).toBe("52");
+    expect(screen.getByTestId("prompt-box").dataset.minHeight).toBe("80");
   });
 
   it("renders plugin banners above native stack content", () => {
