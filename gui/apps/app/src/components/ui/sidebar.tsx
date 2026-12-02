@@ -726,21 +726,21 @@ const Sidebar = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(
           data-sidebar="gap"
           style={widthStyle}
           className={cn(
-            // Pushes the page to the card's right edge (6px short of the slot), so the chat centers in the free space.
+            // Pushes the page to the sidebar's right edge, so the chat centers in the free space.
             // The width snaps so the page re-lays out once; animating it re-wrapped every chat on every frame.
             // Keep room-zoom: --sidebar-width reads the macOS zoom value, which only `.room-zoom` elements get.
-            "room-zoom relative hidden h-full w-[calc(var(--sidebar-width)-0.375rem)] md:block",
+            "room-zoom relative hidden h-full w-(--sidebar-width) md:block",
             "group-data-[collapsible=offcanvas]:w-0",
           )}
         />
         <div
           data-sidebar="panel"
           className={cn(
-            // A floating card, inset from the window edge. It sits above the page (z-40) so its popups spill over the chat.
+            // A full-height panel flush with the window edge. It sits above the page (z-40) so its popups spill over the chat.
             // Slide and fade with translate and opacity only: the GPU animates them without layout or paint.
             // Keep room-zoom: --sidebar-width reads the macOS zoom value, which only `.room-zoom` elements get.
-            "room-zoom fixed top-2 left-2 z-40 flex h-[calc(var(--room-shell-height)-1rem)] w-[calc(var(--sidebar-width)-0.875rem)] select-none flex-col rounded-[14px] bg-sidebar text-sidebar-foreground shadow-message [transition:translate_220ms_cubic-bezier(0.32,0.72,0,1),opacity_180ms_linear,visibility_0s_linear_0s] motion-reduce:transition-none!",
-            // Closing: slide past the inset, then move truly off-screen so no hidden drag region stays at the left edge.
+            "room-zoom fixed top-0 left-0 z-40 flex h-(--room-shell-height) w-(--sidebar-width) select-none flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground [transition:translate_220ms_cubic-bezier(0.32,0.72,0,1),opacity_180ms_linear,visibility_0s_linear_0s] motion-reduce:transition-none!",
+            // Closing: slide out, then move truly off-screen so no hidden drag region stays at the left edge.
             "group-data-[collapsible=offcanvas]:invisible group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] group-data-[collapsible=offcanvas]:translate-x-[calc(-100%-1rem)] group-data-[collapsible=offcanvas]:opacity-0 group-data-[collapsible=offcanvas]:[transition:translate_220ms_cubic-bezier(0.32,0.72,0,1),opacity_180ms_linear,visibility_0s_linear_220ms,left_0s_linear_220ms]",
             className,
           )}

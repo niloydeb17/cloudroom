@@ -321,7 +321,7 @@ export function PromptDropOverlay({
       data-promptbox-drop-overlay=""
       aria-hidden
       className={cn(
-        "absolute z-40 flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary bg-composer text-sm text-muted-foreground shadow-message transition-[top,bottom,left,right,opacity] duration-150 ease-out motion-reduce:transition-none",
+        "absolute z-40 flex flex-col items-center justify-center gap-2 rounded-[22px] border-2 border-dashed border-primary bg-composer text-sm text-muted-foreground shadow-message transition-[top,bottom,left,right,opacity] duration-150 ease-out motion-reduce:transition-none",
         direction === null
           ? "pointer-events-none inset-0 opacity-0"
           : isCompact

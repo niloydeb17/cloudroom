@@ -544,7 +544,7 @@ export function PromptBoxInternal({
         onMouseDown={focusEditorFromChrome}
         {...fileDrop.handlers}
         className={cn(
-          "group/promptbox relative w-full rounded-xl bg-composer shadow-message",
+          "group/promptbox relative w-full rounded-[22px] border border-border bg-composer shadow-md",
           // Mobile: soft, rounded iOS-style card.
           "max-md:pointer-coarse:rounded-[26px] max-md:pointer-coarse:border max-md:pointer-coarse:border-foreground/15 max-md:pointer-coarse:shadow-[0_6px_24px_-8px_rgb(0_0_0/0.18)]",
           isCompact && "overflow-hidden",

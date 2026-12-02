@@ -128,18 +128,37 @@ export function RootComposeSecondaryContent({
           {isCompactViewport || paneContext?.isBoundedPane === true ? null : (
             <TopRowBrandMark usesDesktopChrome={usesDesktopChrome} />
           )}
+          {/* A centered "Let's build" hero fills the page; the composer sits at the bottom. */}
           <div className="@container/page min-h-0 flex-1 overflow-y-auto">
             <div
               className={cn(
-                "mx-auto flex w-full flex-col px-4 pb-4 pt-2",
+                "mx-auto flex min-h-full w-full flex-col px-4 pt-2",
                 ROOT_COMPOSE_MAX_WIDTH_CLASS,
                 contentClassName,
               )}
             >
-              {children}
-              {compactScrollContent}
+              <div
+                data-testid="root-compose-hero"
+                className="flex flex-1 flex-col items-center justify-center gap-1.5 py-10 text-center"
+              >
+                <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em] text-foreground">
+                  Let's build
+                </h1>
+                <p className="text-base text-muted-foreground">
+                  What should we work on?
+                </p>
+              </div>
               <PluginHomepageSections />
             </div>
+          </div>
+          <div
+            className={cn(
+              "@container/page mx-auto flex w-full shrink-0 flex-col px-4 pb-4",
+              ROOT_COMPOSE_MAX_WIDTH_CLASS,
+            )}
+          >
+            {children}
+            {compactScrollContent}
           </div>
         </>
       )}

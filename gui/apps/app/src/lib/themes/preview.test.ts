@@ -25,18 +25,12 @@ afterEach(() => {
 });
 
 describe("app theme preview", () => {
-  it("applies readable default details before the first render without a cached theme", () => {
+  it("applies the neutral default palette before the first render without a cached theme", () => {
     applyCachedAppThemeCss();
     const css = resolveAppThemeCss(defaultAppTheme);
     expect(styleText()).toBe(css);
-    const light = css.split(":root:not(.dark), .light {")[1];
-    expect(light).toContain("--primary: #457500");
-    expect(light).toContain("--primary-foreground: #ffffff");
-    expect(light).toContain("--primary-text: #3d5600");
-    for (const token of ["ring", "skill-mention-foreground"]) {
-      expect(light).toContain(`--${token}: var(--primary)`);
-    }
-    expect(light).toContain("--sidebar-ring: var(--ring)");
+    // The default look lives in theme.css; the palette layer overrides nothing.
+    expect(css).not.toMatch(/--[a-z-]+\s*:/);
   });
 
   it("preserves a cached non-default theme at startup", () => {
@@ -46,24 +40,9 @@ describe("app theme preview", () => {
     expect(styleText()).toBe(css);
   });
 
-  it("restores the default accent borders and file labels after previewing another palette", () => {
+  it("restores the default palette after previewing another palette", () => {
     const defaultCss = resolveAppThemeCss(defaultAppTheme);
     const nordCss = resolveAppThemeCss({ ...defaultAppTheme, themeId: "nord" });
-    for (const token of [
-      "border",
-      "border-hairline",
-      "border-seam",
-      "sidebar-border",
-      "input",
-    ]) {
-      expect(defaultCss).toContain(
-        `--${token}: color-mix(in oklab, var(--primary)`,
-      );
-    }
-    expect(defaultCss).toContain(
-      "--input: color-mix(in oklab, var(--primary) 80%, var(--canvas))",
-    );
-    expect(defaultCss).toContain("--file-accent: var(--timeline-accent)");
     applyAppThemeCss(defaultCss);
 
     previewAppThemeCss(nordCss);

@@ -79,7 +79,7 @@ describe("index.html pre-paint script", () => {
     expect(
       document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
         ?.content,
-    ).toBe("#101010");
+    ).toBe("#171717");
   });
 
   it("follows the system scheme when no preference is stored", () => {
@@ -100,7 +100,7 @@ describe("index.html pre-paint script", () => {
     expect(
       document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
         ?.content,
-    ).toBe("#f4f4f4");
+    ).toBe("#ffffff");
   });
 
   it("injects the palette CSS cached by applyAppThemeCss as the last head style", () => {

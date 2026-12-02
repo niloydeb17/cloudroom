@@ -162,8 +162,11 @@ describe("theme.css neutral ramp", () => {
         return value;
       };
 
-      it("uses electric lime for primary fills and theme-derived details", () => {
-        expect(variableValue(block, "primary")).toBe("#bfff00");
+      it("uses monochrome ink for primary fills and theme-derived details", () => {
+        expect(variableValue(block, "primary")).toBe("var(--ink)");
+        expect(variableValue(block, "primary-foreground")).toBe(
+          "var(--canvas)",
+        );
         expect(variableValue(block, "primary-text")).toBe("var(--primary)");
         expect(variableValue(block, "ring")).toBe("var(--primary)");
         expect(variableValue(block, "sidebar-ring")).toBe("var(--primary)");

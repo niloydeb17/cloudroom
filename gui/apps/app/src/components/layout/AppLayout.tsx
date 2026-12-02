@@ -274,13 +274,11 @@ function SidebarTriggerOverlay({
   usesDesktopChrome,
 }: SidebarTriggerOverlayProps) {
   const isCompactViewport = useIsCompactViewport();
-  const isSidebarShowing = useIsSidebarShowing();
   const closeOnMobile = useCloseMobileSidebar();
   const shortcut = useAppCommandShortcut("sidebar.toggle");
-  // While the floating card shows, the toggle rides its top row: move with the card's 8px inset.
+  // The sidebar is flush with the window edge, so the toggle needs no inset.
   const onCardClass = cn(
     "transition-[translate] duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
-    isSidebarShowing && !isCompactViewport && "translate-2",
   );
   const triggerProps = {
     "aria-label": shortcut
@@ -911,11 +909,8 @@ export function AppLayout({ children }: AppLayoutProps) {
         <ThreadTitleMentionResourcesProvider {...titleMentionResources}>
           <ThreadActionsProvider>
             <SidebarStateBridge
-              // The floating card is 14px narrower than its slot; keep the window capsule on it.
               minWidth={
-                reserveMacosTrafficLights
-                  ? `calc(${MACOS_SIDEBAR_MIN_WIDTH} + 14px)`
-                  : undefined
+                reserveMacosTrafficLights ? MACOS_SIDEBAR_MIN_WIDTH : undefined
               }
               mainRef={mainRef}
             >
