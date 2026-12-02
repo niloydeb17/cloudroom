@@ -92,7 +92,7 @@ import {
 import { useSystemMachineProviders } from "@/hooks/queries/machine-provider-queries";
 import { useHostDaemon } from "@/hooks/useHostDaemon";
 
-const NEW_THREAD_PROMPT_BOX_MIN_HEIGHT = 83;
+const NEW_THREAD_PROMPT_BOX_MIN_HEIGHT = 110;
 
 export interface NewThreadEnvironmentConfig {
   value: string;

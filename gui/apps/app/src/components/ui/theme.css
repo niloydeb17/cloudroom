@@ -575,9 +575,9 @@
   --popover-foreground: var(--ink);
   /* Codex-style: white page, white composer lifted by a border and soft shadow. */
   --composer: oklch(1 0 0);
-  --primary: var(--ink);
+  --primary: #8952ee;
   --primary-text: var(--primary);
-  --primary-foreground: var(--canvas);
+  --primary-foreground: #ffffff;
   /* Subtle fill. secondary and accent share one low-emphasis step a touch more
    * prominent than the card; they stay separate tokens for their distinct
    * component slots (secondary surfaces vs. highlight/hover), not for a look. */
@@ -687,8 +687,7 @@
     var(--ink) 19.2%,
     var(--canvas)
   );
-  /* Near the page surface; the border-r seam does the separating. */
-  --sidebar: color-mix(in oklch, var(--ink) 0.5%, var(--canvas));
+  --sidebar: color-mix(in oklch, var(--ink) 2.8%, var(--canvas));
   --sidebar-foreground: var(--ink);
   --sidebar-accent: color-mix(in oklch, var(--ink) 7%, var(--canvas));
   --sidebar-accent-foreground: var(--ink);
@@ -819,9 +818,9 @@
   --popover-foreground: var(--ink);
   /* The chat input lifts to a lighter gray than the page. Primary is monochrome. */
   --composer: color-mix(in oklch, var(--ink) 7%, var(--canvas));
-  --primary: var(--ink);
+  --primary: #8952ee;
   --primary-text: var(--primary);
-  --primary-foreground: var(--canvas);
+  --primary-foreground: #ffffff;
   /* Subtle fill: secondary and accent share one step; muted is a distinct step
    * more prominent (in light too), so the ramp reads the same in both themes. */
   --secondary: color-mix(in oklch, var(--ink) 9%, var(--canvas));

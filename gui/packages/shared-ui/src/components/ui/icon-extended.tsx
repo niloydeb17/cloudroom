@@ -23,6 +23,7 @@ import {
   TextWrapIcon,
   ZoomInAreaIcon,
   ZoomOutAreaIcon,
+  SidebarRightIcon,
 } from "@hugeicons/core-free-icons";
 import { type ExtendedIconMap, registerExtendedIcons } from "./icon-registry";
 import { OpenAIArrowUpIcon, OpenAIFolderOpenIcon } from "./icon-openai-core";
@@ -102,7 +103,6 @@ import {
   OpenAIPullRequestOpenIcon,
   OpenAIReloadIcon,
   OpenAIShieldCheckIcon,
-  OpenAISidebarRightIcon,
   OpenAISparklesIcon,
   OpenAISpeedometerLatencySpeedIcon,
   OpenAISquareCheckboxUncheckedIcon,
@@ -251,7 +251,7 @@ export const EXTENDED_ICON_MAP: ExtendedIconMap = {
   PackageReceive: OpenAIDownloadSimpleIcon,
   Palette: OpenAIColorThemeIcon,
   PanelBottom: SidebarBottomIcon,
-  PanelRight: OpenAISidebarRightIcon,
+  PanelRight: SidebarRightIcon,
   Paperclip: OpenAIPaperclipIcon,
   Pause: OpenAIPauseIcon,
   Pin: OpenAIPinIcon,

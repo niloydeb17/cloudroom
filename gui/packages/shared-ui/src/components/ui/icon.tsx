@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { HugeiconsIcon, type IconSvgElement } from "./hugeicons-icon";
+import { Bug01Icon, SidebarLeftIcon } from "@hugeicons/core-free-icons";
 import { useSyncExternalStore } from "react";
 import { cn } from "../../lib/utils";
 import {
@@ -20,7 +21,6 @@ import {
   OpenAIArchiveIcon,
   OpenAIArrowUpIcon,
   OpenAIBoltIcon,
-  OpenAIBugIcon,
   OpenAIChatComposeIcon,
   OpenAIChatIcon,
   OpenAIChatTripleDotsIcon,
@@ -55,7 +55,6 @@ import {
   OpenAISearchIcon,
   OpenAISettingsIcon,
   OpenAISettingsSliderIcon,
-  OpenAISidebarLeftIcon,
   OpenAISuitcaseIcon,
   OpenAITasksIcon,
   OpenAITerminalIcon,
@@ -73,7 +72,7 @@ const CORE_ICON_MAP = {
   AlertTriangle: OpenAIWarningIcon,
   Archive: OpenAIArchiveIcon,
   Bot: OpenAIRobotIcon,
-  Bug: OpenAIBugIcon,
+  Bug: Bug01Icon,
   Check: OpenAICheckIcon,
   ChevronDown: OpenAIChevronDownIcon,
   ChevronLeft: OpenAIChevronLeftIcon,
@@ -105,7 +104,7 @@ const CORE_ICON_MAP = {
   MessageSquarePlus: OpenAIComposeEditSquareIcon,
   MessageSquare: OpenAIChatIcon,
   MoreHorizontal: OpenAIDotsHorizontalIcon,
-  PanelLeft: OpenAISidebarLeftIcon,
+  PanelLeft: SidebarLeftIcon,
   Search: OpenAISearchIcon,
   SectionAdd: OpenAIWidgetAddIcon,
   Send: OpenAIArrowUpIcon,

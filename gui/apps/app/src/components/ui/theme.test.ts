@@ -162,11 +162,9 @@ describe("theme.css neutral ramp", () => {
         return value;
       };
 
-      it("uses monochrome ink for primary fills and theme-derived details", () => {
-        expect(variableValue(block, "primary")).toBe("var(--ink)");
-        expect(variableValue(block, "primary-foreground")).toBe(
-          "var(--canvas)",
-        );
+      it("uses the ChatGPT purple for primary fills and theme-derived details", () => {
+        expect(variableValue(block, "primary")).toBe("#8952ee");
+        expect(variableValue(block, "primary-foreground")).toBe("#ffffff");
         expect(variableValue(block, "primary-text")).toBe("var(--primary)");
         expect(variableValue(block, "ring")).toBe("var(--primary)");
         expect(variableValue(block, "sidebar-ring")).toBe("var(--primary)");

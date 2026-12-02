@@ -74,7 +74,7 @@ import { appSlashCommandFor } from "@cloudroom/server-contract";
 export * from "./prompt-box-types";
 export { suppressPromptEditorAnchorActivation } from "./usePromptEditor";
 
-const DEFAULT_MIN_HEIGHT_PX = 68;
+const DEFAULT_MIN_HEIGHT_PX = 92;
 const UPLOADING_TITLE = "Uploading attachments...";
 // A press on any of these is for that control. Anywhere else in the box focuses the editor.
 const OWN_CONTROLS_SELECTOR =
