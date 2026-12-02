@@ -631,15 +631,15 @@
   --ring: var(--primary);
   /* Inset panel tints on the ink ramp: recessed a clear sunken step, raised a
    * faint lift, both translucent so they read on card or page alike. */
-  --surface-recessed: color-mix(in oklab, var(--ink) 6%, transparent);
+  --surface-recessed: color-mix(in oklab, var(--ink) 3.5%, transparent);
   /* Opaque twin of --surface-recessed over the page bg, for overlays (e.g. the
      queued-list scroll fades) that must not double the translucent tint. */
-  --surface-recessed-solid: color-mix(in oklab, var(--ink) 6%, var(--canvas));
+  --surface-recessed-solid: color-mix(in oklab, var(--ink) 3.5%, var(--canvas));
   /* Opaque equivalent of the 70% recessed treatment used by compact controls;
    * it stays visually fixed when the card beneath it changes on hover. */
   --surface-recessed-soft-solid: color-mix(
     in oklch,
-    var(--ink) 4.2%,
+    var(--ink) 2.5%,
     var(--canvas)
   );
   --surface-raised: color-mix(in oklab, var(--ink) 2.5%, transparent);
