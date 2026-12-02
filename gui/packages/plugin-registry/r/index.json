@@ -102,11 +102,15 @@
       "type": "registry:ui"
     },
     {
-      "name": "icon-registry",
+      "name": "icon-openai-core",
       "type": "registry:ui"
     },
     {
-      "name": "icon-soft",
+      "name": "icon-openai-extended",
+      "type": "registry:ui"
+    },
+    {
+      "name": "icon-registry",
       "type": "registry:ui"
     },
     {
