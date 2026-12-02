@@ -924,7 +924,7 @@ export function ModelReasoningPicker({
     OPTION_BASE_CLASS_NAME,
     OPTION_INTERACTIVE_CLASS_NAME,
     LIST_HOVER_TRANSITION,
-    "h-full rounded-none px-2 first:rounded-l-lg last:rounded-r-lg",
+    "h-full rounded-none px-2 first:rounded-l-full last:rounded-r-full",
     muted && OPTION_MUTED_CLASS_NAME,
     muted && "font-normal",
     disabled && "cursor-default disabled:opacity-100",
@@ -1028,7 +1028,7 @@ export function ModelReasoningPicker({
       aria-keyshortcuts={reasoningShortcut?.ariaKeyshortcuts}
       disabled={disabled}
       onKeyDown={handleReasoningArrowKeyDown}
-      className={cn(halfClassName, "min-w-0 shrink-[0.001] rounded-r-lg")}
+      className={cn(halfClassName, "min-w-0 shrink-[0.001] rounded-r-full")}
     >
       <span
         className="grid min-w-0 text-left text-subtle-foreground"
@@ -1053,7 +1053,7 @@ export function ModelReasoningPicker({
   const renderSplit = (modelPart: ReactNode) => (
     <div
       className={cn(
-        "group/model-effort inline-flex h-8 min-w-0 max-w-full items-center rounded-lg",
+        "group/model-effort inline-flex h-9 min-w-0 max-w-full items-center rounded-full",
         className,
       )}
     >

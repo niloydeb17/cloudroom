@@ -3,7 +3,7 @@ import { cn } from "../../lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 export const OPTION_BASE_CLASS_NAME =
-  "h-8 w-fit max-w-full min-w-0 items-center justify-start gap-1 px-1 text-xs leading-tight";
+  "h-9 w-fit max-w-full min-w-0 items-center justify-start gap-1.5 rounded-full px-2 text-sm leading-[18px] [&_[data-icon-root]]:size-4";
 export const OPTION_INTERACTIVE_CLASS_NAME =
   "border-none bg-transparent shadow-none";
 export const OPTION_CONTENT_CLASS_NAME = "flex min-w-0 items-center gap-1.5";

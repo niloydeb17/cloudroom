@@ -544,7 +544,8 @@ export function PromptBoxInternal({
         onMouseDown={focusEditorFromChrome}
         {...fileDrop.handlers}
         className={cn(
-          "group/promptbox relative w-full rounded-[22px] border border-border bg-composer shadow-md",
+          // OpenAI kit composer: 28px radius, hairline ring + soft lift instead of a border.
+          "group/promptbox relative w-full rounded-[28px] border border-transparent bg-composer shadow-[0_0_0_1px_rgb(0_0_0/0.04),0_2px_8px_0_rgb(0_0_0/0.04),0_4px_80px_8px_rgb(0_0_0/0.02)] dark:border-border",
           // Mobile: soft, rounded iOS-style card.
           "max-md:pointer-coarse:rounded-[26px] max-md:pointer-coarse:border max-md:pointer-coarse:border-foreground/15 max-md:pointer-coarse:shadow-[0_6px_24px_-8px_rgb(0_0_0/0.18)]",
           isCompact && "overflow-hidden",

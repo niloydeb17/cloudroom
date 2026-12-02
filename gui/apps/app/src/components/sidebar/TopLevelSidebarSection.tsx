@@ -197,7 +197,8 @@ export function TopLevelSidebarSection({
           CHROME_SECTION_LABEL_CLASS,
           SIDEBAR_GROUP_TEXT_CLASS,
           SIDEBAR_STANDARD_ROW_PADDING_CLASS,
-          "rounded-md pr-0 transition-colors",
+          // OpenAI kit section header: 14px medium, quiet gray.
+          "rounded-md pr-0 text-sm font-medium leading-[18px] text-subtle-foreground transition-colors",
           isDraggable && "select-none pointer-fine:cursor-grab",
         )}
         {...dragBindings?.attributes}

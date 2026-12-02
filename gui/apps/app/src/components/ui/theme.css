@@ -119,9 +119,11 @@
  * collide with base classes in the cascade.
  */
 @theme {
-  --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
-  --text-base--line-height: 1.375rem;
+  /* OpenAI Apps SDK scale: text-sm 14/20, text-base 16/24. */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
   /* Cadence chrome size (unread divider, count chips, ids) — 10px. Chrome only;
    * never paired with a tier below --subtle-foreground or it fails AA at 10px. */
   --text-2xs: 0.625rem;
@@ -159,7 +161,7 @@
     --room-sidebar-sticky-stack-padding-top: var(
       --room-sidebar-sticky-stack-padding
     );
-    --room-sidebar-sticky-label-height: 1.5rem;
+    --room-sidebar-sticky-label-height: 2.25rem;
     --room-sidebar-sticky-label-gap: 0.25rem;
     --room-sidebar-sticky-row-height: var(--room-sidebar-row-height);
     --room-sidebar-sticky-row-gap: 0.25rem;
@@ -557,7 +559,8 @@
   color-scheme: light;
   /* Anchors. The neutral ramp below is derived from these two by mixing ink
    * into the canvas, so changing the canvas moves every surface coherently. */
-  --canvas: oklch(1 0 0);
+  /* OpenAI kit page: #fcfcfc. */
+  --canvas: oklch(0.9911 0 0);
   --ink: oklch(0.205 0 0);
   --background: var(--canvas);
   --foreground: var(--ink);
@@ -684,7 +687,8 @@
     var(--ink) 19.2%,
     var(--canvas)
   );
-  --sidebar: color-mix(in oklch, var(--ink) 2.8%, var(--canvas));
+  /* Near the page surface; the border-r seam does the separating. */
+  --sidebar: color-mix(in oklch, var(--ink) 0.5%, var(--canvas));
   --sidebar-foreground: var(--ink);
   --sidebar-accent: color-mix(in oklch, var(--ink) 7%, var(--canvas));
   --sidebar-accent-foreground: var(--ink);
@@ -715,7 +719,7 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
   --radius: 0.625rem;
-  --room-sidebar-row-height: 1.75rem;
+  --room-sidebar-row-height: 2.25rem;
   --room-sidebar-row-height-coarse: 2.5rem;
   /* Compat: third-party BB plugins read legacy sidebar row height vars. */
   --bb-sidebar-row-height: var(--room-sidebar-row-height);

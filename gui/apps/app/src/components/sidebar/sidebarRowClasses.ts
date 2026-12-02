@@ -27,7 +27,8 @@ const SIDEBAR_THREAD_ROW_GLYPH_CENTER_OFFSET_PX = 8;
 
 export const SIDEBAR_STANDARD_ROW_PADDING_CLASS = "pl-2";
 
-export const SIDEBAR_ROW_TEXT_CLASS = "text-sidebar-foreground";
+// OpenAI kit: rows read at 80% ink.
+export const SIDEBAR_ROW_TEXT_CLASS = "text-sidebar-foreground/80";
 
 export const SIDEBAR_GROUP_TEXT_CLASS = "text-muted-foreground";
 
@@ -67,7 +68,7 @@ export const SIDEBAR_ROW_COMPUTER_USE_STATE_CLASS =
 
 export const SIDEBAR_FOOTER_ACTION_CLASS = cn(
   COARSE_POINTER_CHILD_ICON_BUTTON_CLASS,
-  "text-muted-foreground hover:text-sidebar-foreground [&>[data-icon-root]]:opacity-80",
+  "h-9 w-9 rounded-[10px] text-muted-foreground hover:text-sidebar-foreground [&>[data-icon-root]]:size-5 [&>[data-icon-root]]:opacity-80",
 );
 
 export const SIDEBAR_MORE_ACTION_TRIGGER_CLASS =

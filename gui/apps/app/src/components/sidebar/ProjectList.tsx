@@ -206,7 +206,7 @@ export const PROJECT_LIST_ACTION_BUTTON_CLASS = cn(
   SIDEBAR_STANDARD_ROW_PADDING_CLASS,
   SIDEBAR_ROW_INTERACTIVE_STATE_CLASS,
   COARSE_POINTER_ROW_HEIGHT_CLASS,
-  "min-w-0 cursor-pointer justify-start overflow-hidden font-normal ring-sidebar-ring focus-visible:ring-2 disabled:cursor-default disabled:opacity-70 max-md:pointer-coarse:[&_[data-icon-root]]:size-5",
+  "min-w-0 cursor-pointer justify-start gap-1.5 overflow-hidden font-normal ring-sidebar-ring [&_[data-icon-root]]:size-5 focus-visible:ring-2 disabled:cursor-default disabled:opacity-70 max-md:pointer-coarse:[&_[data-icon-root]]:size-5",
 );
 
 interface ProjectThreadListStateArgs {
@@ -538,7 +538,7 @@ export function ProjectListNewThreadAction({
       variant="ghost"
       className={cn(
         PROJECT_LIST_ACTION_BUTTON_CLASS,
-        "w-full bg-transparent pl-2 pr-1.5 font-semibold text-[color-mix(in_oklab,var(--sidebar-foreground)_75%,black)] hover:bg-sidebar-accent dark:text-[color-mix(in_oklab,var(--sidebar-foreground)_30%,white)]",
+        "w-full bg-transparent pl-2 pr-1.5 hover:bg-sidebar-accent",
       )}
       onPointerDown={newThreadSplit?.onPointerDown}
       onClick={(event) => {

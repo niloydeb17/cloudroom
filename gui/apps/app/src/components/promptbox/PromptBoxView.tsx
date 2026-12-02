@@ -321,7 +321,7 @@ export function PromptDropOverlay({
       data-promptbox-drop-overlay=""
       aria-hidden
       className={cn(
-        "absolute z-40 flex flex-col items-center justify-center gap-2 rounded-[22px] border-2 border-dashed border-primary bg-composer text-sm text-muted-foreground shadow-message transition-[top,bottom,left,right,opacity] duration-150 ease-out motion-reduce:transition-none",
+        "absolute z-40 flex flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-dashed border-primary bg-composer text-sm text-muted-foreground shadow-message transition-[top,bottom,left,right,opacity] duration-150 ease-out motion-reduce:transition-none",
         direction === null
           ? "pointer-events-none inset-0 opacity-0"
           : isCompact
@@ -507,14 +507,14 @@ function PromptSubmitButton({
         className,
         "rounded-full disabled:border-transparent disabled:bg-foreground/10 disabled:text-foreground/55 disabled:opacity-100",
         showsLabel &&
-          "size-auto h-8 gap-1.5 px-2.5 max-md:pointer-coarse:size-auto max-md:pointer-coarse:h-10 max-md:pointer-coarse:px-3",
+          "size-auto h-9 gap-1.5 px-3 max-md:pointer-coarse:size-auto max-md:pointer-coarse:h-10 max-md:pointer-coarse:px-3",
       )}
     >
       {submit.isBusy ? (
-        <Icon name="Spinner" className="size-4 animate-spin" />
+        <Icon name="Spinner" className="size-5 animate-spin" />
       ) : (
         <>
-          <Icon name={submit.icon ?? "Send"} className="size-4" />
+          <Icon name={submit.icon ?? "Send"} className="size-5" />
           {showsLabel ? (
             <span data-promptbox-submit-label="">{label}</span>
           ) : null}
@@ -606,7 +606,7 @@ export function PromptActionRow({
     <div
       data-promptbox-action-row=""
       className={cn(
-        "relative flex shrink-0 select-none flex-row items-center gap-3 pb-2 pl-3.5 pr-2 pt-1.5",
+        "relative flex shrink-0 select-none flex-row items-center gap-3 px-2 pb-2",
         isCompact && "absolute inset-y-0 right-2 gap-0 p-0",
       )}
     >
@@ -670,7 +670,7 @@ export function PromptActionRow({
               {...voicePress}
               className={iconButtonClass}
             >
-              <Icon name="Mic" className="size-4" />
+              <Icon name="Mic" className="size-5" />
             </Button>
           ) : null}
           <div
@@ -705,7 +705,7 @@ export function PromptActionRow({
                 {...voicePress}
                 className={primaryButtonClass}
               >
-                <Icon name="Mic" className="size-4" />
+                <Icon name="Mic" className="size-5" />
               </Button>
             ) : (
               <PromptSubmitButton

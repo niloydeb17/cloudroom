@@ -92,7 +92,7 @@ import {
 import { useSystemMachineProviders } from "@/hooks/queries/machine-provider-queries";
 import { useHostDaemon } from "@/hooks/useHostDaemon";
 
-const NEW_THREAD_PROMPT_BOX_MIN_HEIGHT = 80;
+const NEW_THREAD_PROMPT_BOX_MIN_HEIGHT = 83;
 
 export interface NewThreadEnvironmentConfig {
   value: string;
@@ -486,44 +486,12 @@ const DefaultNewThreadComposer = memo(function DefaultNewThreadComposer({
           {modeConfig.banner}
         </ComposerBannersSlot>
       </div>
-      <PromptBoxInternal
-        id={id}
-        promptBoxRef={promptBoxRef}
-        value={value}
-        mentionRanges={mentionRanges}
-        onChange={onChange}
-        onSubmit={onSubmit}
-        onEnterKey={switchOnEnter}
-        textEffects={textEffects}
-        onComposerLayoutChange={onComposerLayoutChange}
-        history={history}
-        typeahead={typeahead}
-        reasoning={executionCommandsEnabled ? execution.reasoning : undefined}
-        fastMode={fastModeCommand}
-        modelShortcuts={modelShortcutCommands}
-        locationCommands={locationCommandList}
-        appCommands={appCommands}
-        mentionMenuPlacement="bottom"
-        attachments={attachments}
-        promptActions={promptActions}
-        voice={voice}
-        submission={{
-          isSubmitting,
-          disabled,
-          disabledReason,
-          title: submitTitle,
-        }}
-        autoFocus={autoFocus}
-        allowSoftKeyboardAutoFocus={allowSoftKeyboardAutoFocus}
-        editorLayout="root-compose"
-        minHeight={NEW_THREAD_PROMPT_BOX_MIN_HEIGHT}
-        placeholder={placeholder}
-        placeholderHint={placeholderHint}
-        header={modeConfig.header}
-        footerStart={<ExecutionControls {...execution} />}
-      />
       <OverlayCloseFocusContext.Provider value={focusPrompt}>
-        <div className="mt-1 flex select-none items-center justify-between gap-2 px-3.5">
+        {/* OpenAI kit utility bar: a gray tab tucked 20px under the composer's top edge. */}
+        <div
+          data-promptbox-utility-bar=""
+          className="mx-[13px] -mb-5 flex select-none items-center justify-between gap-2 rounded-t-2xl bg-[#f2f2f2] px-1.5 pb-6 pt-1 dark:bg-secondary"
+        >
           <div className="flex min-w-0 flex-1 items-center gap-1">
             {project ? (
               <ProjectSelector
@@ -569,6 +537,42 @@ const DefaultNewThreadComposer = memo(function DefaultNewThreadComposer({
           </div>
         </div>
       </OverlayCloseFocusContext.Provider>
+      <PromptBoxInternal
+        id={id}
+        promptBoxRef={promptBoxRef}
+        value={value}
+        mentionRanges={mentionRanges}
+        onChange={onChange}
+        onSubmit={onSubmit}
+        onEnterKey={switchOnEnter}
+        textEffects={textEffects}
+        onComposerLayoutChange={onComposerLayoutChange}
+        history={history}
+        typeahead={typeahead}
+        reasoning={executionCommandsEnabled ? execution.reasoning : undefined}
+        fastMode={fastModeCommand}
+        modelShortcuts={modelShortcutCommands}
+        locationCommands={locationCommandList}
+        appCommands={appCommands}
+        mentionMenuPlacement="bottom"
+        attachments={attachments}
+        promptActions={promptActions}
+        voice={voice}
+        submission={{
+          isSubmitting,
+          disabled,
+          disabledReason,
+          title: submitTitle,
+        }}
+        autoFocus={autoFocus}
+        allowSoftKeyboardAutoFocus={allowSoftKeyboardAutoFocus}
+        editorLayout="root-compose"
+        minHeight={NEW_THREAD_PROMPT_BOX_MIN_HEIGHT}
+        placeholder={placeholder}
+        placeholderHint={placeholderHint}
+        header={modeConfig.header}
+        footerStart={<ExecutionControls {...execution} />}
+      />
       {nudgeProject && project ? (
         <ProjectNudgeHint
           name={nudgeProject.name}

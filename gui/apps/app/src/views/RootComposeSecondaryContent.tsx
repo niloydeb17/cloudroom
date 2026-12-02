@@ -1,5 +1,6 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { useIsCompactViewport } from "@cloudroom/shared-ui/hooks/use-compact-viewport";
+import { Icon } from "@cloudroom/shared-ui/icon";
 import { Skeleton } from "@cloudroom/shared-ui/skeleton";
 import { COARSE_POINTER_HEADER_ICON_BUTTON_CLASS } from "@cloudroom/shared-ui/coarse-pointer-sizing";
 import { cn } from "@cloudroom/shared-ui/lib/utils";
@@ -20,10 +21,11 @@ import { RootComposeCompactHome } from "./RootComposeCompactHome";
 import { useOptionalPaneContext } from "./thread-detail/PaneContext";
 import { getCompactPanelPresentation } from "@/components/right-panel/shell/panel-tokens";
 
-const ROOT_COMPOSE_MAX_WIDTH_CLASS = "max-w-[760px]";
+// OpenAI kit: a 768px composer inside 20px gutters.
+const ROOT_COMPOSE_MAX_WIDTH_CLASS = "max-w-[808px]";
 
 export const ROOT_COMPOSE_PINNED_PANEL_TOGGLE_POSITION_CLASS =
-  "right-[calc(1rem+env(safe-area-inset-right))] top-[calc(0.625rem+env(safe-area-inset-top))] max-md:pointer-coarse:top-[calc(0.375rem+env(safe-area-inset-top))]";
+  "right-[calc(1rem+env(safe-area-inset-right))] top-[calc(0.375rem+env(safe-area-inset-top))] max-md:pointer-coarse:top-[calc(0.375rem+env(safe-area-inset-top))]";
 
 type RootSecondaryPanelProps = Omit<
   ComponentProps<typeof LazyThreadSecondaryPanel>,
@@ -128,32 +130,34 @@ export function RootComposeSecondaryContent({
           {isCompactViewport || paneContext?.isBoundedPane === true ? null : (
             <TopRowBrandMark usesDesktopChrome={usesDesktopChrome} />
           )}
-          {/* A centered "Let's build" hero fills the page; the composer sits at the bottom. */}
+          {/* OpenAI kit hero: a faint 56px glyph over a 36px regular title; the composer sits at the bottom. */}
           <div className="@container/page min-h-0 flex-1 overflow-y-auto">
             <div
               className={cn(
-                "mx-auto flex min-h-full w-full flex-col px-4 pt-2",
+                "mx-auto flex min-h-full w-full flex-col px-5 pt-2",
                 ROOT_COMPOSE_MAX_WIDTH_CLASS,
                 contentClassName,
               )}
             >
               <div
                 data-testid="root-compose-hero"
-                className="flex flex-1 flex-col items-center justify-center gap-1.5 py-10 text-center"
+                className="flex flex-1 flex-col items-center justify-center gap-6 py-10 text-center"
               >
-                <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em] text-foreground">
-                  Let's build
+                <Icon
+                  name="Cloud"
+                  aria-hidden="true"
+                  className="size-14 text-foreground opacity-30"
+                />
+                <h1 className="text-[36px] leading-[normal] font-normal tracking-[0.07px] text-foreground">
+                  What should we build?
                 </h1>
-                <p className="text-base text-muted-foreground">
-                  What should we work on?
-                </p>
               </div>
               <PluginHomepageSections />
             </div>
           </div>
           <div
             className={cn(
-              "@container/page mx-auto flex w-full shrink-0 flex-col px-4 pb-4",
+              "@container/page mx-auto flex w-full shrink-0 flex-col px-5 pb-4",
               ROOT_COMPOSE_MAX_WIDTH_CLASS,
             )}
           >

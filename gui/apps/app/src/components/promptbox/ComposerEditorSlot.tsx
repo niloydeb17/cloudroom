@@ -1,6 +1,5 @@
 import type { RefObject } from "react";
 import { EditorContent, type Editor } from "@tiptap/react";
-import { COARSE_POINTER_TEXT_BASE_CLASS } from "@cloudroom/shared-ui/coarse-pointer-sizing";
 import { cn } from "@cloudroom/shared-ui/lib/utils";
 import {
   PromptMentionLinkContext,
@@ -51,9 +50,8 @@ export function ComposerEditorSlot({
       data-promptbox-editor-scroll=""
       aria-busy={inputLocked || undefined}
       className={cn(
-        "relative w-full overflow-y-auto bg-transparent px-4 pb-1 pr-14 pt-3 outline-none",
-        COARSE_POINTER_TEXT_BASE_CLASS,
-        "leading-relaxed",
+        "relative w-full overflow-y-auto bg-transparent pb-1 pl-[18px] pr-14 pt-[15px] outline-none",
+        "text-base leading-[26px]",
         // The hint shares the editor's grid cell, so a long suggestion grows the box.
         !isCompactLayout && "grid grid-cols-[minmax(0,1fr)]",
         isCompactLayout && "h-12 overflow-hidden pb-0 pr-14 pt-0",
@@ -70,7 +68,7 @@ export function ComposerEditorSlot({
         <div
           aria-hidden={onPlaceholderHintClick ? undefined : true}
           data-promptbox-placeholder-hint=""
-          className="pointer-events-none relative z-10 col-start-1 row-start-1 overflow-clip select-none whitespace-pre-wrap break-words font-light leading-[1.7]"
+          className="pointer-events-none relative z-10 col-start-1 row-start-1 overflow-clip select-none whitespace-pre-wrap break-words leading-[26px]"
         >
           <span aria-hidden className="invisible">
             {placeholder}
@@ -106,7 +104,7 @@ export function ComposerEditorSlot({
           className={cn(
             "col-start-1 row-start-1 h-full min-h-full",
             isCompactLayout && "flex items-center",
-            "[&_.ProseMirror]:min-h-full [&_.ProseMirror]:leading-[1.7] [&_.ProseMirror]:outline-none",
+            "[&_.ProseMirror]:min-h-full [&_.ProseMirror]:leading-[26px] [&_.ProseMirror]:outline-none",
             "[&_.ProseMirror_p]:m-0",
             "[&_.ProseMirror_blockquote]:my-1 [&_.ProseMirror_blockquote]:border-l-2 [&_.ProseMirror_blockquote]:border-surface-selected-border [&_.ProseMirror_blockquote]:pl-3 [&_.ProseMirror_blockquote]:text-muted-foreground",
             "[&_.ProseMirror_h1]:my-1 [&_.ProseMirror_h1]:text-lg [&_.ProseMirror_h1]:font-semibold",
@@ -121,7 +119,7 @@ export function ComposerEditorSlot({
             "[&_.ProseMirror_p.is-editor-empty:first-child::before]:float-left",
             "[&_.ProseMirror_p.is-editor-empty:first-child::before]:h-0",
             "[&_.ProseMirror_p.is-editor-empty:first-child::before]:text-subtle-foreground",
-            "[&_.ProseMirror_p.is-editor-empty:first-child::before]:font-light",
+            "[&_.ProseMirror_p.is-editor-empty:first-child::before]:font-normal",
             "[&_.ProseMirror_p.is-editor-empty:first-child::before]:opacity-90",
             "dark:[&_.ProseMirror_p.is-editor-empty:first-child::before]:opacity-70",
           )}
